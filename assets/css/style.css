@@ -1,0 +1,547 @@
+/* ================================
+   1) TEMEL DEĞİŞKENLER VE GENEL AYARLAR
+   ================================ */
+:root {
+  --clr-bg: #e0e4ea;       /* Arka plan rengi (açık gri) */
+  --clr-text: #055fe7;     /* Ana metin rengi (mavi ton) */
+  --clr-accent: #000000;   /* Vurgu rengi (siyah ton) */
+  --max-width: 1100px;     /* İçerik maksimum genişliği */
+}
+
+html { scroll-behavior: smooth; }
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--clr-bg);
+  color: var(--clr-text);
+  font-family: "Inter", sans-serif;
+  line-height: 1.6;
+}
+
+/* Genel link stili */
+a {
+  color: var(--clr-accent);
+  text-decoration: none;
+  transition: color .3s ease, opacity .3s ease, background .3s ease;
+}
+
+/* Tek tip konteyner */
+.container {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 2rem; /* Tek tanım – önceki tekrarlar kaldırıldı */
+}
+
+/* 
+   2) HEADER VE NAVİGASYON
+    */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #d5dae1; /* açık gri ton */
+  padding: 1rem 2rem;
+  border-bottom: 2px solid var(--clr-accent);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+/* H1 yerine logo bağlantısı */
+header .logo {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--clr-text);
+  text-decoration: none;
+  display: inline-block;
+}
+header .logo:hover { opacity: .9; }
+
+nav ul { list-style: none; display: flex; gap: 1rem; }
+
+nav a {
+  color: var(--clr-text);
+  font-weight: 500;
+  opacity: .8;
+}
+nav a:hover { color: var(--clr-accent); opacity: 1; }
+
+/* Aktif sayfa bağlantısı için vurgu */
+nav a.active {
+  border-bottom: 2px solid var(--clr-accent);
+  padding-bottom: .2rem;
+}
+
+/* Mobil menü */
+.menu-toggle { display: none; }
+
+@media (max-width: 768px) {
+  .menu-toggle {
+    display: inline-block;
+    background: none;
+    border: 1px solid var(--clr-accent);
+    padding: .4rem .6rem;
+    color: var(--clr-accent);
+    border-radius: 5px;
+  }
+
+  nav ul {
+    display: none;
+    flex-direction: column;
+    background: #d5dae1;
+    padding: .8rem;
+    border: 1px solid var(--clr-accent);
+    margin-top: .5rem;
+  }
+
+  nav ul.open { display: flex; }
+}
+
+/* 
+   3) HERO (ANA GİRİŞ ALANI)
+    */
+.hero {
+  min-height: 70vh;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  padding: 4rem 1rem;
+  background: linear-gradient(180deg, rgba(5,95,231,.15), rgba(224,228,234,.1));
+}
+
+.hero h1 {
+  font-size: clamp(2rem, 5vw, 3rem);
+  line-height: 1.2;
+  margin-bottom: 1rem;
+  color: var(--clr-text);
+}
+
+.hero p {
+  max-width: 600px;
+  margin: 0 auto 1.5rem;
+  opacity: .9;
+  font-size: 1.1rem;
+}
+
+.btn {
+  display: inline-block;
+  padding: .75rem 1.25rem;
+  border: 2px solid var(--clr-accent);
+  border-radius: 8px;
+  color: var(--clr-accent);
+  font-weight: 600;
+}
+.btn:hover { background: var(--clr-accent); color: var(--clr-bg); }
+
+/* 
+   4) GENEL DÜZEN
+    */
+main { padding: 2rem 1rem; }
+
+/* 
+   5) HİZMETLER SAYFASI (BASİT BLOKLAR)
+    */
+.service {
+  background: #f0f2f5;
+  border: 1px solid var(--clr-accent);
+  border-radius: 8px;
+  padding: 2rem 1.5rem;
+  margin: 1rem auto;
+  max-width: 800px;
+  text-align: center;
+  box-shadow: 0 2px 6px rgba(0,0,0,.05);
+}
+
+.service h2 {
+  color: var(--clr-accent);
+  margin-bottom: .75rem;
+  font-size: 1.5rem;
+}
+
+.service p { color: #333; font-size: 1rem; line-height: 1.5; }
+
+/* 
+   6) HİZMETLER SAYFASI (GRID KARTLAR)
+    */
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px,1fr));
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+
+.service-card {
+  background: #f0f2f5;
+  border: 1px solid var(--clr-accent);
+  border-radius: 10px;
+  padding: 1.5rem;
+  text-align: center;
+  transition: transform .3s ease, box-shadow .3s ease;
+  box-shadow: 0 2px 6px rgba(0,0,0,.05);
+}
+
+.service-card:hover {
+  transform: scale(1.03);
+  box-shadow: 0 4px 12px rgba(0,0,0,.1);
+}
+
+.service-card h3 {
+  color: var(--clr-accent);
+  margin-bottom: .75rem;
+  font-size: 1.3rem;
+}
+
+.service-card p { color: #333; line-height: 1.5; }
+
+/* 
+   7) PORTFOLIO (REFERANSLAR)
+    */
+.page-title { font-size: 1.8rem; margin: 1rem 0 1.5rem; }
+
+.portfolio-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px,1fr));
+  gap: 1.25rem;
+}
+
+.portfolio-item {
+  position: relative;
+  overflow: hidden;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0,0,0,.08);
+  border: 1px solid rgba(0,0,0,.12);
+  background: #fff;
+}
+
+.portfolio-item img {
+  display: block;
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  border-radius: 12px;
+  transition: transform .4s ease;
+}
+
+.portfolio-item:hover img { transform: scale(1.05); }
+
+.portfolio-item .overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,.45);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  padding: 1rem;
+  opacity: 0;
+  transition: opacity .3s ease;
+  border-radius: 12px;
+}
+
+.portfolio-item .overlay h3 { margin-bottom: .25rem; }
+.portfolio-item:hover .overlay { opacity: 1; }
+
+/* 
+   8) BLOG
+    */
+.blog-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px,1fr));
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+
+.blog-post {
+  background: #f0f2f5;
+  border: 1px solid var(--clr-accent);
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform .25s ease, box-shadow .25s ease;
+  box-shadow: 0 2px 8px rgba(0,0,0,.06);
+}
+.blog-post:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 18px rgba(0,0,0,.12);
+}
+
+.blog-post img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  display: block;
+}
+
+.blog-post .content { padding: 1rem 1.25rem; }
+
+.blog-post h2 {
+  color: var(--clr-accent);
+  font-size: 1.25rem;
+  margin-bottom: .35rem;
+  line-height: 1.3;
+}
+
+.blog-post time {
+  display: block;
+  font-size: .9rem;
+  opacity: .7;
+  margin-bottom: .5rem;
+}
+
+.blog-post p { color: #333; line-height: 1.6; margin-bottom: 1rem; }
+
+.read-more {
+  align-self: flex-start;
+  border: 1px solid var(--clr-accent);
+  color: var(--clr-accent);
+  border-radius: 8px;
+  padding: .5rem .9rem;
+}
+.read-more:hover { background: var(--clr-accent); color: var(--clr-bg); }
+
+@media (max-width: 600px) { .blog-post img { height: 160px; } }
+
+/* 
+   9) İLETİŞİM (FORM)
+    */
+.contact-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 2rem;
+  margin-top: 1.5rem;
+}
+@media (max-width: 900px) { .contact-grid { grid-template-columns: 1fr; } }
+
+#contact-form {
+  background: #f0f2f5;
+  border: 1px solid var(--clr-accent);
+  border-radius: 12px;
+  padding: 1.5rem;
+  box-shadow: 0 2px 8px rgba(0,0,0,.06);
+}
+
+.form-group { margin-bottom: 1rem; }
+
+#contact-form input,
+#contact-form textarea {
+  width: 100%;
+  padding: .8rem 1rem;
+  border: 1px solid rgba(0,0,0,.2);
+  border-radius: 8px;
+  font: inherit;
+  color: #222;
+  background: #fff;
+}
+#contact-form textarea { resize: vertical; }
+
+#contact-form input:focus,
+#contact-form textarea:focus {
+  outline: none;
+  border-color: var(--clr-accent);
+  box-shadow: 0 0 0 3px rgba(0,0,0,.08);
+}
+
+.submit-btn {
+  margin-top: .5rem;
+  border: 2px solid var(--clr-accent);
+  color: var(--clr-accent);
+  border-radius: 10px;
+  padding: .7rem 1.2rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background .25s ease, color .25s ease, transform .1s ease;
+}
+.submit-btn:hover { background: var(--clr-accent); color: var(--clr-bg); }
+.submit-btn:active { transform: scale(.98); }
+
+.contact-info {
+  background: #fff;
+  border: 1px solid rgba(0,0,0,.15);
+  border-radius: 12px;
+  padding: 1.25rem;
+  height: fit-content;
+  box-shadow: 0 2px 8px rgba(0,0,0,.05);
+}
+.contact-info h3 { margin-bottom: .75rem; color: var(--clr-accent); }
+.contact-info p { color: #333; line-height: 1.5; }
+
+/* 
+   10) FOOTER
+    */
+footer {
+  text-align: center;
+  padding: 1rem;
+  border-top: 1px solid var(--clr-accent);
+  margin-top: 3rem;
+  background: rgba(0,0,0,.04);
+}
+
+.footer-links {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: .5rem;
+}
+
+.footer-links a { opacity: .85; }
+.footer-links a:hover { opacity: 1; }
+
+/* 
+   12) RESPONSIVE GELİŞTİRMELER
+  */
+
+/* Medya elemanlarını taşırmasın */
+img, video {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Yatay kaymayı önleme (özellikle mobilde) */
+body { overflow-x: hidden; }
+
+/* Tablet yakınları */
+@media (max-width: 992px) {
+  .container { padding: 1.25rem; }
+}
+
+
+@media (max-width: 768px) {
+
+  nav ul {
+    flex-direction: column;
+    gap: 0.8rem;
+  }
+
+  header { padding: .75rem 1rem; }
+  header h1 { font-size: 1.5rem; } 
+
+  /* Hero alanını biraz sıkılaştır */
+  .hero { min-height: 60vh; padding: 3rem 1rem; }
+  .hero h1 { font-size: clamp(1.6rem, 6vw, 2.2rem); }
+
+  /* Blog görselleri biraz daha kısa */
+  .blog-post img { height: 160px; }
+}
+
+/* 560px ve altı – buton, kart ve form boşluklarını küçültme */
+@media (max-width: 560px) {
+  .btn { padding: .6rem 1rem; }
+
+  .service-card,
+  .service,
+  .contact-info,
+  #contact-form { padding: 1.1rem; }
+
+  .page-title { font-size: 1.5rem; }
+}
+
+/* 
+   13) ANİMASYONLAR VE GEÇİŞLER
+   ليوم 14
+    */
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.hero h1 {
+  animation: fadeInUp .8s ease both;
+}
+
+.btn,
+.service-card,
+.portfolio-item img {
+  transition: transform .25s ease, box-shadow .25s ease, background .25s ease, color .25s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
+
+/* 
+   14) ABOUT (HAKKIMIZDA) SAYFASI
+    */
+
+.about {
+  display: grid;
+  grid-template-columns: 1.2fr .8fr; /* solda metin, sağda görsel */
+  gap: 2rem;
+  align-items: start;
+  margin-top: 1rem;
+}
+
+.about .text h2 { margin-bottom: .5rem; }
+.about .text h3 { margin: 1rem 0 .5rem; color: var(--clr-accent); }
+.about .text p, .about .text li { color: #333; line-height: 1.6; }
+
+.about .image img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 12px;
+  box-shadow: 0 4px 16px rgba(0,0,0,.08);
+}
+
+/* küçük ekranlarda tek sütun */
+@media (max-width: 900px) {
+  .about { grid-template-columns: 1fr; }
+}
+
+/* ================================
+   15) ERİŞİLEBİLİRLİK (ACCESSIBILITY)
+   ليوم 16 
+   ================================ */
+
+/* Skip link: görünmez, odakta görünür */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: var(--clr-accent);
+  color: var(--clr-bg);
+  padding: .6rem 1rem;
+  border-radius: .5rem;
+  z-index: 1000;
+}
+.skip-link:focus {
+  left: .5rem;
+  top: .5rem;
+}
+
+\a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+.menu-toggle:focus-visible {
+  outline: 3px solid var(--clr-accent);
+  outline-offset: 2px;
+}
+
+
+nav a { color: var(--clr-text); }
+
+
+img, video { max-width: 100%; height: auto; display: block; }
+
+/* 404 PAGE */
+.error-404{
+  min-height:60vh;
+  display:grid;
+  place-items:center;
+  text-align:center;
+  padding:4rem 1rem;
+}
+.error-404 h1{
+  color: var(--clr-accent);
+  font-size: clamp(2rem, 5vw, 3rem);
+  margin-bottom:.5rem;
+}
+.error-404 p{
+  opacity:.85;
+  margin-bottom:1rem;
+}

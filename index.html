@@ -1,0 +1,86 @@
+﻿<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- SEO -->
+  <title>MediaX Dijital Ajansı – Dijital Medya ve Kreatif Tasarım</title>
+  <meta name="description" content="MediaX Dijital Ajansı: Dijital pazarlama, yaratıcı tasarım ve içerik yönetimi çözümleri. Markanızı dijital dünyada büyütüyoruz.">
+  <link rel="canonical" href="https://example.com/"><!-- Yayına alırken alan adınızı yazın -->
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="MediaX Dijital Ajansı">
+  <meta property="og:description" content="Dijital pazarlama ve kreatif tasarımda etkili çözümler.">
+  <meta property="og:url" content="https://example.com/">
+  <meta property="og:image" content="https://example.com/assets/img/og-cover.webp">
+
+  <!-- Twitter Card (opsiyonel) -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="MediaX Dijital Ajansı">
+  <meta name="twitter:description" content="Dijital pazarlama ve kreatif tasarımda etkili çözümler.">
+  <meta name="twitter:image" content="https://example.com/assets/img/og-cover.webp">
+
+  <link rel="stylesheet" href="assets/css/style.css">
+
+  <!-- (İsteğe bağlı) Hero görseli önceden yükle -->
+  <link rel="preload" as="image" href="assets/img/banner.webp">
+</head>
+<body>
+
+  <!-- Skip link -->
+  <a href="#main" class="skip-link">İçeriğe atla</a>
+
+  <header>
+    <!-- H1 yerine logo linki (SEO: tek H1 sadece içerikte) -->
+    <a href="index.html" class="logo" aria-label="MediaX Dijital Ajansı">MediaX Dijital Ajansı</a>
+
+    <nav aria-label="Ana menü">
+      <ul id="main-menu">
+        <li><a href="about.html">Hakkımızda</a></li>
+        <li><a href="services.html">Hizmetler</a></li>
+        <li><a href="portfolio.html">Referanslar</a></li>
+        <li><a href="blog.html">Blog</a></li>
+        <li><a href="contact.html">İletişim</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <!-- Hero görseli + erişilebilir alt metni -->
+      <picture>
+        <source type="image/webp" srcset="assets/img/banner.webp">
+        <!-- JPG/PNG fallback (varsa) -->
+        <img
+          src="assets/img/banner.jpg"
+          alt="MediaX dijital ajans tanıtım görseli"
+          decoding="async"
+          fetchpriority="high"
+          style="max-width:100%; height:auto; border-radius:12px;"
+        >
+      </picture>
+
+      <!-- Sayfanın tek H1'i burada -->
+      <h1>Dijital dünyada markanızı büyütün.</h1>
+      <p>MediaX, markanız için etkili dijital çözümler sunar.</p>
+      <a href="contact.html" class="btn">Teklif Al</a>
+    </section>
+  </main>
+
+  <footer>
+    <small>© 2025 MediaX Dijital Ajansı</small>
+    <div class="footer-links">
+      <a href="index.html">Ana Sayfa</a>
+      <a href="about.html">Hakkımızda</a>
+      <a href="services.html">Hizmetler</a>
+      <a href="portfolio.html">Referanslar</a>
+      <a href="blog.html">Blog</a>
+      <a href="contact.html">İletişim</a>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.min.js" defer></script>
+</body>
+</html>
